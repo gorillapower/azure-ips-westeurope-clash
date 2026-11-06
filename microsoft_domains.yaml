@@ -46,7 +46,6 @@ payload:
   - +.asp.net
   - +.aspnetcdn.com
   - +.assets-yammer.com
-  - +.assets.onestore.ms
   - +.auth.gfx.ms
   - +.auth.microsoft.com
   - +.autologon.microsoftazuread-sso.com
@@ -117,7 +116,6 @@ payload:
   - +.b2clogin.cn
   - +.b3itech.cn
   - +.bbing.com
-  - +.becws.microsoftonline.com
   - +.beth.games
   - +.bethesda.net
   - +.bethesdagamestudios.com
@@ -291,8 +289,6 @@ payload:
   - +.internetexplorer.com
   - +.intunewiki.com
   - +.iotinactionevents.com
-  - +.isrg.trustid.ocsp.identrust.com
-  - +.join.secure.skypeassets.com
   - +.joinms.com
   - +.joinms.com.cn
   - +.joinmva.com
@@ -473,7 +469,6 @@ payload:
   - +.microsoftuwp.com
   - +.minecraft.net
   - +.minecraftshop.com
-  - +.mlccdnprod.azureedge.net
   - +.mmais.com.cn
   - +.mmdnn.com
   - +.mncmsidlab1.cn
@@ -565,7 +560,6 @@ payload:
   - +.ocos-office365-s2s.msedge.net
   - +.ocsp.digicert.com
   - +.ocsp.globalsign.com
-  - +.ocsp.msocsp.com
   - +.ocsp2.globalsign.com
   - +.ocspx.digicert.com
   - +.office
@@ -641,12 +635,10 @@ payload:
   - +.powerbi.com
   - +.powershellgallery.com
   - +.prod-video-cms-rt-microsoft-com.akamaized.net
-  - +.prod.msocdn.com
   - +.projectmurphy.net
   - +.projectsangam.com
   - +.protection.office.com
   - +.protection.outlook.com
-  - +.provisioningapi.microsoftonline.com
   - +.public-trust.com
   - +.purview.microsoft.com
   - +.pwabuilder.com
@@ -694,7 +686,6 @@ payload:
   - +.storage.live.com
   - +.streaming.mediaservices.windows.net
   - +.successwithteams.com
-  - +.support.microsoft.com
   - +.surface.com
   - +.svc.ms
   - +.sway-cdn.com
