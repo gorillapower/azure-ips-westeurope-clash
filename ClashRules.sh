@@ -116,7 +116,7 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
         end
       end
 
-      ['Azure', 'Microsoft', 'South Africa 🇿🇦', 'Brazil 🇧🇷', 'CrunchyRoll', 'YouTube'].each do |name|
+      ['Azure', 'Microsoft', 'South Africa 🇿🇦', 'Brazil 🇧🇷', 'CrunchyRoll', 'YouTube', 'RugbyPass 🏉', 'Europe 🇪🇺'].each do |name|
         ensure_select_group.call(name)
       end
 
@@ -217,8 +217,40 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
       # microsoft.com, Edge, telemetry, etc.
       prepend_rules << 'RULE-SET,Microsoft_Domains,Microsoft'
 
-      # South Africa — dice-live-eu carve-out must precede the broad
-      # akamaized.net rule (RugbyPass streams via that host).
+      # RugbyPass — dedicated select group. RugbyPass TV runs on IMG Gaming's
+      # DICE streaming platform; unrelated to DSTV/South Africa. Placed above
+      # the South Africa block so the stream host dice-live-eu.akamaized.net
+      # beats the broad akamaized.net → SA rule.
+      prepend_rules.concat([
+        # RugbyPass TV / World Rugby sites (registrable-domain suffixes cover
+        # www., cms-uk., info., staging., etc.).
+        'DOMAIN-SUFFIX,rugbypass.tv,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,rugbypass.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,rugbypass.space,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,world.rugby,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,settings-rp-wr.com,RugbyPass 🏉',
+        'DOMAIN,rugbypasstv.development.co.nz,RugbyPass 🏉',
+        # World Rugby's own OneTrust privacy tenant (specific host — the broad
+        # onetrust.com/cookielaw.org are shared consent CDNs, left untouched).
+        'DOMAIN-SUFFIX,worldrugby-privacy.my.onetrust.com,RugbyPass 🏉',
+        # Editorial sites bundled in the app config.
+        'DOMAIN-SUFFIX,rugbyonslaught.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,rugbydump.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,rugby365.com,RugbyPass 🏉',
+        # IMG Gaming / DICE streaming platform (webapp, embeds, config,
+        # transient files: dice-web.imggaming.com, *.diceplatform.com).
+        'DOMAIN-SUFFIX,imggaming.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,diceplatform.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,onvesper.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,dicelaboratory.com,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,dice-live-eu.akamaized.net,RugbyPass 🏉',
+        'DOMAIN-KEYWORD,dice-live,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,dice.fm,RugbyPass 🏉',
+        'DOMAIN-SUFFIX,dice.tv,RugbyPass 🏉',
+        'DOMAIN,a1802.dscw16.akamai.net,RugbyPass 🏉',
+      ])
+
+      # South Africa
       prepend_rules.concat([
         # FNB (First National Bank) — route via SA so geofenced online
         # banking and the app keep working from abroad.
@@ -233,6 +265,9 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
         'DOMAIN-SUFFIX,news24.com,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,showmax.com,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,supersport.com,South Africa 🇿🇦',
+        'DOMAIN-SUFFIX,sabc-plus.com,South Africa 🇿🇦',
+        'DOMAIN-SUFFIX,mangomolo.com,South Africa 🇿🇦',
+        'DOMAIN-SUFFIX,castoola.tv,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,hollywoodbets.net,South Africa 🇿🇦',
         # Catch-all: every *.co.za host → SA (incl. those on foreign CDNs
         # that GEOIP,ZA below would miss).
@@ -240,7 +275,6 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
         'IP-CIDR,66.22.96.0/24,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,openeasy.io,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,easyequities.io,South Africa 🇿🇦',
-        'DOMAIN-SUFFIX,dice-live-eu.akamaized.net,' + main_selector_name,
         'DOMAIN-SUFFIX,akamaized.net,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,akamai.net,South Africa 🇿🇦',
         'DOMAIN-SUFFIX,amazontrust.com,South Africa 🇿🇦',
@@ -266,6 +300,19 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
         'DOMAIN-SUFFIX,funimation.com,CrunchyRoll',
       ])
 
+      # Europe — geofenced EU sites routed via a European exit.
+      prepend_rules.concat([
+        'DOMAIN-SUFFIX,billa.at,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,immobilienscout24.at,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,willhaben.at,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,audible.com,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,audible.co.uk,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,audible.de,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,amazon.com,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,amazon.co.uk,Europe 🇪🇺',
+        'DOMAIN-SUFFIX,amazon.de,Europe 🇪🇺',
+      ])
+
       # YouTube — classical rule set (domains + a few stable Google IP-CIDRs)
       # vendored from blackmatrix7. Splits YouTube out of the subscription's
       # generic Google group into a dedicated YouTube select group. Prepended,
@@ -274,6 +321,11 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
 
       # Misc AdHoc
       prepend_rules << 'DOMAIN-SUFFIX,singaporeair.com,' + main_selector_name
+      # Cathay Pacific — keyword catches *.cathaypacific.com plus third-party
+      # tenants like <id>-cathaypacific.siteintercept.qualtrics.com.
+      prepend_rules << 'DOMAIN-SUFFIX,cathaypacific.com,' + main_selector_name
+      prepend_rules << 'DOMAIN-SUFFIX,asiamiles.com,' + main_selector_name
+      prepend_rules << 'DOMAIN-KEYWORD,cathaypacific,' + main_selector_name
       prepend_rules << 'DOMAIN-SUFFIX,tenor.com,' + main_selector_name
 
       # Rule-level dedup — skip rules already present in the subscription
