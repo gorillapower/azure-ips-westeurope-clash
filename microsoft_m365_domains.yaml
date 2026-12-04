@@ -20,7 +20,6 @@ payload:
   - +.appsforoffice.microsoft.com
   - +.aria.microsoft.com
   - +.assets-yammer.com
-  - +.auth.gfx.ms
   - +.auth.microsoft.com
   - +.autologon.microsoftazuread-sso.com
   - +.azure-apim.net
