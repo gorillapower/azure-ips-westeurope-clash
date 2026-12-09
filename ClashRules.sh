@@ -86,9 +86,9 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
       # =========================================================
 
       [
-        ['Azure_West_Europe', 'https://s3westeurope.blob.core.windows.net/public/latency-test.json', true],
-        ['Azure_US_East',     'https://s3eastus.blob.core.windows.net/public/latency-test.json',     false],
-        ['Azure_US_West',     'https://q9westus.blob.core.windows.net/public/latency-test.json',     false],
+        ['Azure_West_Europe', 'https://yh1westeurope.blob.core.windows.net/public/latency-test.json', true],
+        ['Azure_US_East',     'https://yh1eastus.blob.core.windows.net/public/latency-test.json',     false],
+        ['Azure_US_West',     'https://yh1westus.blob.core.windows.net/public/latency-test.json',     false],
       ].each do |name, url, lazy|
         next if Value['proxy-groups'].find { |g| g['name'] == name }
         group = {

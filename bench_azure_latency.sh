@@ -10,12 +10,12 @@ MAX_TIME="${MAX_TIME:-30}"
 SKIP_COLD="${SKIP_COLD:-0}"
 
 URLS=(
-  "https://s8westeurope.blob.core.windows.net/public/latency-test.json"
-  "https://s8southeastasia.blob.core.windows.net/public/latency-test.json"
-  "https://s8eastus.blob.core.windows.net/public/latency-test.json"
-  "https://q9japaneast.blob.core.windows.net/public/latency-test.json"
-  "https://s8australiaeast.blob.core.windows.net/public/latency-test.json"
-  "https://s8uksouth.blob.core.windows.net/public/latency-test.json"
+  "https://yh1westeurope.blob.core.windows.net/public/latency-test.json"
+  "https://yh1southeastasia.blob.core.windows.net/public/latency-test.json"
+  "https://yh1eastus.blob.core.windows.net/public/latency-test.json"
+  "https://yh1japaneast.blob.core.windows.net/public/latency-test.json"
+  "https://yh1australiaeast.blob.core.windows.net/public/latency-test.json"
+  "https://yh1uksouth.blob.core.windows.net/public/latency-test.json"
 )
 
 LABELS=(
