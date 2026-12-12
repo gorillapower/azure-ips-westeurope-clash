@@ -311,6 +311,9 @@ ruby -ryaml -rYAML -I "/usr/share/openclash" -E UTF-8 -e "
         'DOMAIN-SUFFIX,amazon.com,Europe 🇪🇺',
         'DOMAIN-SUFFIX,amazon.co.uk,Europe 🇪🇺',
         'DOMAIN-SUFFIX,amazon.de,Europe 🇪🇺',
+        # Keyword covers every decathlon.<ccTLD>, decathlon.net APIs and
+        # third-party-named hosts such as mediadecathlon.com.
+        'DOMAIN-KEYWORD,decathlon,Europe 🇪🇺',
       ])
 
       # YouTube — classical rule set (domains + a few stable Google IP-CIDRs)
